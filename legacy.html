@@ -1,0 +1,1186 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ular Tangga Math Challenge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --secondary: #f59e0b;
+            --bg-color: #f1f5f9;
+            --cell-size: min(8.5vh, 8.5vw);
+            --text-dark: #1e293b;
+            --active-player-color: #3b82f6;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            /* FIX #8: Nunito — font lebih playful untuk game edukasi anak */
+            font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            color: var(--text-dark);
+            padding: 10px;
+        }
+
+        #game-wrapper {
+            display: flex;
+            gap: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 100%;
+        }
+
+        /* --- PAPAN PERMAINAN --- */
+        #board-container {
+            position: relative;
+            background: #e2e8f0;
+            padding: 5px;
+            border-radius: 10px;
+            border: 4px solid var(--primary);
+        }
+
+        #board {
+            display: grid;
+            grid-template-columns: repeat(10, var(--cell-size));
+            grid-template-rows: repeat(10, var(--cell-size));
+            gap: 2px;
+        }
+
+        .cell {
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            font-size: calc(var(--cell-size) * 0.35);
+            color: #94a3b8;
+            position: relative;
+            border-radius: 4px;
+        }
+
+        .cell.start {
+            background-color: #bbf7d0;
+            color: #166534;
+        }
+
+        .cell.finish {
+            background-color: #fecaca;
+            color: #991b1b;
+        }
+
+        .cell.snake {
+            background-color: #fef08a;
+            border: 2px solid #ca8a04;
+            color: #ca8a04;
+        }
+
+        .cell.ladder {
+            background-color: #bae6fd;
+            border: 2px solid #0284c7;
+            color: #0284c7;
+        }
+
+        /* SVG LAYER ULAR & TANGGA */
+        #svg-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        .svg-path {
+            opacity: 0.25;
+            transition: opacity 0.4s ease, filter 0.4s ease;
+        }
+
+        .svg-path.active {
+            opacity: 1;
+            filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.4));
+        }
+
+        /* --- BIDAK PEMAIN ---
+           FIX #4 (partial): #tokens-container di-overlay persis di atas board,
+           sehingga token absolutely positioned relatif ke container yang tepat */
+        #tokens-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .player-token {
+            width: calc(var(--cell-size) * 0.45);
+            height: calc(var(--cell-size) * 0.45);
+            border-radius: 50%;
+            position: absolute;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 10;
+            border: 3px solid white;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+            transform: translate(-50%, -50%);
+        }
+
+        /* --- PANEL KONTROL ---
+           FIX #10: Sidebar pakai clamp() biar fleksibel di mobile */
+        #sidebar {
+            width: clamp(240px, 30vw, 300px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+            flex-shrink: 1;
+        }
+
+        .info-card {
+            width: 100%;
+            background: #f8fafc;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        #turn-indicator {
+            font-size: 1.4em;
+            font-weight: bold;
+            margin-top: 5px;
+            color: var(--active-player-color);
+            transition: color 0.3s;
+        }
+
+        /* FIX #10: Stats grid pakai auto-fill, rapi untuk 5 pemain */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 10px;
+            width: 100%;
+            font-size: 0.95em;
+        }
+
+        .stat-box {
+            background: white;
+            padding: 10px;
+            border-radius: 10px;
+            border: 2px solid;
+            font-weight: bold;
+            text-align: left;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+        }
+
+        /* FIX #13: Pindahkan inline styles ke CSS class */
+        .stat-label {
+            font-size: 0.82em;
+            opacity: 0.75;
+            display: block;
+        }
+
+        .stat-value {
+            font-size: 1.5em;
+            font-weight: 800;
+            display: block;
+            margin-top: 2px;
+        }
+
+        .stat-box.inactive {
+            filter: grayscale(100%);
+            opacity: 0.4;
+            transform: scale(0.95);
+        }
+
+        /* --- DADU --- */
+        #dice-container {
+            perspective: 800px;
+            margin: 10px 0;
+        }
+
+        #dice {
+            width: 70px;
+            height: 70px;
+            background: white;
+            border: 3px solid var(--text-dark);
+            border-radius: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 2.5em;
+            font-weight: bold;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+            transition: transform 0.4s ease;
+        }
+
+        #dice.rolling {
+            animation: rollDiceAnim 0.6s infinite linear;
+        }
+
+        @keyframes rollDiceAnim {
+            0% {
+                transform: rotateX(0deg) rotateY(0deg) scale(1);
+            }
+
+            50% {
+                transform: rotateX(180deg) rotateY(180deg) scale(1.2);
+            }
+
+            100% {
+                transform: rotateX(360deg) rotateY(360deg) scale(1);
+            }
+        }
+
+        button.btn-primary {
+            background-color: var(--active-player-color);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 1.2em;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.1s, background-color 0.3s, filter 0.2s;
+            box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+            font-family: inherit;
+        }
+
+        button.btn-primary:active:not(:disabled) {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        button.btn-primary:disabled {
+            background: #cbd5e1 !important;
+            box-shadow: 0 4px 0 #94a3b8;
+            cursor: not-allowed;
+        }
+
+        button.btn-primary:hover:not(:disabled) {
+            filter: brightness(0.85);
+        }
+
+        /* --- MODAL / POPUP --- */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.85);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-box {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 90%;
+            max-width: 450px;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        #msg-title {
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        #msg-body {
+            font-size: 1.1em;
+            color: #475569;
+            margin-bottom: 25px;
+            line-height: 1.5;
+        }
+
+        .btn-close-msg {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        /* MATH QUIZ MODAL */
+        #timer-bar-container {
+            width: 100%;
+            height: 12px;
+            background: #e2e8f0;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        #timer-bar {
+            height: 100%;
+            width: 100%;
+            background: #22c55e;
+            transition: width 0.1s linear, background-color 0.3s;
+        }
+
+        #quiz-type {
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        .type-ladder {
+            color: #0284c7;
+        }
+
+        .type-snake {
+            color: #ca8a04;
+        }
+
+        #question-display {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .frac {
+            display: inline-block;
+            text-align: center;
+            vertical-align: middle;
+            margin: 0 5px;
+            font-size: 0.9em;
+        }
+
+        .frac>span {
+            display: block;
+            padding: 2px;
+        }
+
+        .frac>span.top {
+            border-bottom: 2px solid var(--text-dark);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-option {
+            background: #f8fafc;
+            border: 2px solid #cbd5e1;
+            padding: 15px;
+            font-size: 1.3em;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: inherit;
+        }
+
+        .btn-option:hover:not(:disabled) {
+            background: #e0e7ff;
+            border-color: var(--primary);
+        }
+
+        .btn-option.correct {
+            background: #dcfce3;
+            border-color: #22c55e;
+            color: #166534;
+        }
+
+        .btn-option.wrong {
+            background: #fee2e2;
+            border-color: #ef4444;
+            color: #991b1b;
+        }
+
+        /* --- BADGE PERUBAHAN --- */
+        .fix-badge {
+            display: inline-block;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 0.65em;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 20px;
+            margin-left: 6px;
+            vertical-align: middle;
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 600px) {
+            #game-wrapper {
+                padding: 15px;
+                gap: 15px;
+            }
+
+            #sidebar {
+                width: 100%;
+            }
+
+            .stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="game-wrapper">
+        <!-- Area Papan -->
+        <div id="board-container">
+            <div id="board"></div>
+            <svg id="svg-layer"></svg>
+            <div id="tokens-container"></div>
+        </div>
+
+        <!-- Panel Samping -->
+        <div id="sidebar">
+            <div class="info-card">
+                <div style="color: #64748b; font-size: 0.9em; text-transform: uppercase; letter-spacing: 1px;">Giliran
+                    Saat Ini</div>
+                <div id="turn-indicator">Pemain 1 (Biru)</div>
+            </div>
+
+            <div id="dice-container">
+                <div id="dice">🎲</div>
+            </div>
+
+            <button id="btn-roll" class="btn-primary">Lempar Dadu</button>
+
+            <div class="stats" id="stats-container"></div>
+
+            <button id="btn-reset"
+                style="background: none; border: none; color: #94a3b8; text-decoration: underline; cursor: pointer; font-family: inherit;">Reset
+                Permainan</button>
+        </div>
+    </div>
+
+    <!-- Custom Alert Modal -->
+    <div class="overlay" id="msg-overlay">
+        <div class="modal-box">
+            <div id="msg-title">Judul</div>
+            <div id="msg-body">Pesan detail di sini...</div>
+            <button class="btn-close-msg" id="btn-close-msg">OK Lanjut</button>
+        </div>
+    </div>
+
+    <!-- Math Quiz Modal -->
+    <div class="overlay" id="quiz-overlay">
+        <div class="modal-box">
+            <div id="timer-bar-container">
+                <div id="timer-bar"></div>
+            </div>
+            <div id="quiz-type">Loading...</div>
+            <div id="question-display"></div>
+            <div class="options-grid" id="options-container"></div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // CONSTANTS & CONFIG
+        // =====================================================================
+        const TOTAL_CELLS = 100;
+        const BOARD_SIZE = 10;
+
+        const boardMap = {
+            // Tangga (Naik)
+            2: 23, 4: 14, 9: 31, 20: 38, 28: 84, 40: 59, 51: 67, 63: 81, 71: 91, 80: 99,
+            // Ular (Turun)
+            17: 7, 36: 12, 49: 11, 54: 34, 62: 19, 64: 60, 87: 24, 93: 73, 95: 75, 98: 78
+        };
+
+        // FIX #8: Structured data — tidak lagi butuh string parsing di mana-mana
+        const playerColors = [
+            { id: "P1", colorName: "Biru", hex: "#3b82f6" },
+            { id: "P2", colorName: "Merah", hex: "#ef4444" },
+            { id: "P3", colorName: "Hijau", hex: "#10b981" },
+            { id: "P4", colorName: "Ungu", hex: "#8b5cf6" },
+            { id: "P5", colorName: "Oren", hex: "#f59e0b" }
+        ];
+
+        // =====================================================================
+        // STATE
+        // =====================================================================
+        let players = [];
+        let turnIndex = 0;
+        let isMoving = false;
+        let gameId = 0;          // FIX #1 (v2): Pakai counter, bukan boolean — menghindari race condition
+        let isAnswerHandled = false; // FIX (bonus): Guard handleAnswer double-call
+        let cellCoordinates = {};
+        let timerInterval = null;
+        let resizeHandler = null;   // FIX bonus: Simpan ref buat cleanup resize listener
+
+        // Element Cache
+        const btnRoll = document.getElementById('btn-roll');
+        const btnReset = document.getElementById('btn-reset');
+        const diceEl = document.getElementById('dice');
+        const turnIndicator = document.getElementById('turn-indicator');
+        const boardEl = document.getElementById('board');
+        const tokensContainer = document.getElementById('tokens-container');
+        const statsContainer = document.getElementById('stats-container');
+        const msgOverlay = document.getElementById('msg-overlay');
+        const btnCloseMsg = document.getElementById('btn-close-msg');
+
+        // =====================================================================
+        // INIT GAME
+        // =====================================================================
+        function initGame() {
+            tokensContainer.innerHTML = '';
+            statsContainer.innerHTML = '';
+            players = [];
+
+            playerColors.forEach((pc, idx) => {
+                // Buat Bidak
+                const token = document.createElement('div');
+                token.className = 'player-token';
+                token.style.backgroundColor = pc.hex;
+                tokensContainer.appendChild(token);
+
+                // FIX #12 + #13: Bangun elemen secara programatik — tidak pakai innerHTML + string parsing
+                const statBox = document.createElement('div');
+                statBox.className = 'stat-box';
+                statBox.style.borderColor = pc.hex;
+                statBox.style.color = pc.hex;
+
+                const label = document.createElement('span');
+                label.className = 'stat-label';
+                label.textContent = `${pc.id} (${pc.colorName})`;
+
+                const valSpan = document.createElement('span');
+                valSpan.className = 'stat-value';
+                valSpan.textContent = '1';
+
+                statBox.appendChild(label);
+                statBox.appendChild(valSpan);
+                statsContainer.appendChild(statBox);
+
+                players.push({
+                    id: idx + 1,
+                    name: pc.id,          // "P1", "P2", ...
+                    colorName: pc.colorName,   // "Biru", "Merah", ...
+                    color: pc.hex,
+                    pos: 1,
+                    token: token,
+                    ui: valSpan,        // FIX #12: Referensi langsung, bukan querySelector
+                    statBox: statBox
+                });
+            });
+
+            initBoard();
+            applyTurnUI();
+        }
+
+        // =====================================================================
+        // INIT BOARD
+        // =====================================================================
+        function initBoard() {
+            boardEl.innerHTML = '';
+
+            for (let r = BOARD_SIZE - 1; r >= 0; r--) {
+                for (let c = 0; c < BOARD_SIZE; c++) {
+                    let cellNum;
+                    if (r % 2 === 0) {
+                        cellNum = (r * BOARD_SIZE) + c + 1;
+                    } else {
+                        cellNum = (r * BOARD_SIZE) + (BOARD_SIZE - c);
+                    }
+
+                    const cell = document.createElement('div');
+                    cell.className = 'cell';
+                    cell.id = `cell-${cellNum}`;
+                    cell.textContent = cellNum;
+
+                    if (cellNum === 1) cell.classList.add('start');
+                    if (cellNum === TOTAL_CELLS) cell.classList.add('finish');
+
+                    // FIX #5: Cek eksplisit !== undefined, bukan truthy
+                    if (boardMap[cellNum] !== undefined) {
+                        cell.classList.add(boardMap[cellNum] > cellNum ? 'ladder' : 'snake');
+                    }
+
+                    boardEl.appendChild(cell);
+                }
+            }
+
+            // FIX #7: Ganti setTimeout dengan ResizeObserver untuk pengukuran yang reliable
+            const ro = new ResizeObserver(() => {
+                calculateCoordinates();
+                ro.disconnect(); // Cukup sekali saat pertama load
+            });
+            ro.observe(boardEl);
+
+            // FIX bonus: Cleanup resize listener lama sebelum pasang baru
+            if (resizeHandler) window.removeEventListener('resize', resizeHandler);
+            resizeHandler = () => calculateCoordinates();
+            window.addEventListener('resize', resizeHandler);
+        }
+
+        // =====================================================================
+        // CALCULATE COORDINATES
+        // =====================================================================
+        function calculateCoordinates() {
+            const container = document.getElementById('board-container');
+            const containerRect = container.getBoundingClientRect();
+
+            // FIX #4: Kompensasi borderWidth — getBoundingClientRect() mengembalikan
+            // posisi border-box, tapi position:absolute diukur dari padding edge.
+            // Tanpa ini, semua token meleset ~4px ke kanan & bawah.
+            const style = getComputedStyle(container);
+            const borderLeft = parseFloat(style.borderLeftWidth) || 0;
+            const borderTop = parseFloat(style.borderTopWidth) || 0;
+
+            for (let i = 1; i <= TOTAL_CELLS; i++) {
+                const cell = document.getElementById(`cell-${i}`);
+                if (!cell) continue;
+                const rect = cell.getBoundingClientRect();
+                cellCoordinates[i] = {
+                    x: (rect.left - containerRect.left) - borderLeft + (rect.width / 2),
+                    y: (rect.top - containerRect.top) - borderTop + (rect.height / 2)
+                };
+            }
+
+            drawSVGConnections();
+            updateTokenPositions(true);
+        }
+
+        // =====================================================================
+        // SVG GENERATOR — ULAR & TANGGA
+        // =====================================================================
+        function drawSVGConnections() {
+            const svgLayer = document.getElementById('svg-layer');
+            svgLayer.innerHTML = '';
+
+            for (const [startStr, endStr] of Object.entries(boardMap)) {
+                const start = parseInt(startStr);
+                const end = parseInt(endStr);
+                const p1 = cellCoordinates[start];
+                const p2 = cellCoordinates[end];
+                if (!p1 || !p2) continue;
+
+                if (end > start) drawLadder(p1, p2, svgLayer, start);
+                else drawSnake(p1, p2, svgLayer, start);
+            }
+        }
+
+        function drawLadder(p1, p2, svg, startCell) {
+            const dx = p2.x - p1.x, dy = p2.y - p1.y;
+            const angle = Math.atan2(dy, dx);
+            const dist = Math.hypot(dx, dy);
+            const offset = 14;
+            const ox = Math.cos(angle + Math.PI / 2) * offset;
+            const oy = Math.sin(angle + Math.PI / 2) * offset;
+
+            const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            group.setAttribute("id", `path-${startCell}`);
+            group.setAttribute("class", "svg-path");
+
+            const makeRail = (sign) => {
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                line.setAttribute("x1", p1.x + sign * ox); line.setAttribute("y1", p1.y + sign * oy);
+                line.setAttribute("x2", p2.x + sign * ox); line.setAttribute("y2", p2.y + sign * oy);
+                line.setAttribute("stroke", "#b45309"); line.setAttribute("stroke-width", "6");
+                line.setAttribute("stroke-linecap", "round");
+                return line;
+            };
+            group.appendChild(makeRail(1));
+            group.appendChild(makeRail(-1));
+
+            const rungCount = Math.floor(dist / 22);
+            for (let i = 1; i <= rungCount; i++) {
+                const f = i / (rungCount + 1);
+                const cx = p1.x + dx * f, cy = p1.y + dy * f;
+                const rung = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                rung.setAttribute("x1", cx + ox); rung.setAttribute("y1", cy + oy);
+                rung.setAttribute("x2", cx - ox); rung.setAttribute("y2", cy - oy);
+                rung.setAttribute("stroke", "#d97706"); rung.setAttribute("stroke-width", "4");
+                group.appendChild(rung);
+            }
+            svg.appendChild(group);
+        }
+
+        function drawSnake(p1, p2, svg, startCell) {
+            const dx = p2.x - p1.x, dy = p2.y - p1.y;
+            const dist = Math.hypot(dx, dy);
+            const angle = Math.atan2(dy, dx);
+            const dir = (p1.x > p2.x) ? 1 : -1;
+            const curveFactor = 0.35;
+            const cx = (p1.x + p2.x) / 2 + Math.cos(angle + Math.PI / 2) * (dist * curveFactor * dir);
+            const cy = (p1.y + p2.y) / 2 + Math.sin(angle + Math.PI / 2) * (dist * curveFactor * dir);
+
+            const group = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            group.setAttribute("id", `path-${startCell}`);
+            group.setAttribute("class", "svg-path");
+
+            const pathData = `M ${p1.x} ${p1.y} Q ${cx} ${cy} ${p2.x} ${p2.y}`;
+
+            const makePathEl = (strokeColor, strokeWidth, dasharray = null) => {
+                const el = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                el.setAttribute("d", pathData);
+                el.setAttribute("stroke", strokeColor);
+                el.setAttribute("stroke-width", strokeWidth);
+                el.setAttribute("fill", "none");
+                el.setAttribute("stroke-linecap", "round");
+                if (dasharray) el.setAttribute("stroke-dasharray", dasharray);
+                return el;
+            };
+
+            group.appendChild(makePathEl("#65a30d", "14"));
+            group.appendChild(makePathEl("#15803d", "8", "12 10"));
+
+            // Kepala ular
+            const head = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            head.setAttribute("cx", p1.x); head.setAttribute("cy", p1.y);
+            head.setAttribute("r", "10"); head.setAttribute("fill", "#15803d");
+            group.appendChild(head);
+
+            const eox = Math.cos(angle + Math.PI / 2) * 4;
+            const eoy = Math.sin(angle + Math.PI / 2) * 4;
+            [[eox, eoy], [-eox, -eoy]].forEach(([ex, ey]) => {
+                const eye = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                eye.setAttribute("cx", p1.x + ex); eye.setAttribute("cy", p1.y + ey);
+                eye.setAttribute("r", "2.5"); eye.setAttribute("fill", "white");
+                group.appendChild(eye);
+            });
+
+            svg.appendChild(group);
+        }
+
+        // =====================================================================
+        // UPDATE TOKEN POSITIONS
+        // FIX #10: Ganti O(n²) dengan O(n) menggunakan posMap
+        // =====================================================================
+        function updateTokenPositions(instant = false) {
+            // Build position map sekali — O(n) instead of O(n²)
+            const posMap = {};
+            players.forEach(p => {
+                if (!posMap[p.pos]) posMap[p.pos] = [];
+                posMap[p.pos].push(p);
+            });
+
+            players.forEach(p => {
+                const coords = cellCoordinates[p.pos];
+                if (!coords) return;
+
+                p.token.style.transition = instant
+                    ? 'none'
+                    : 'all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
+
+                let offsetX = 0, offsetY = 0;
+                const playersOnCell = posMap[p.pos];
+                if (playersOnCell.length > 1 && p.pos !== 1 && p.pos !== TOTAL_CELLS) {
+                    const pIdx = playersOnCell.indexOf(p);
+                    const angle = (pIdx / playersOnCell.length) * Math.PI * 2;
+                    const cell1 = document.getElementById('cell-1');
+                    const radius = (cell1 ? cell1.offsetWidth : 30) * 0.2;
+                    offsetX = Math.cos(angle) * radius;
+                    offsetY = Math.sin(angle) * radius;
+                }
+
+                p.token.style.left = `${coords.x + offsetX}px`;
+                p.token.style.top = `${coords.y + offsetY}px`;
+                p.ui.textContent = p.pos;
+            });
+        }
+
+        // =====================================================================
+        // CUSTOM MESSAGE SYSTEM
+        // =====================================================================
+        let msgCallback = null;
+
+        function showMessage(title, body, callback = null) {
+            document.getElementById('msg-title').innerHTML = title;
+            document.getElementById('msg-body').innerHTML = body;
+            msgCallback = callback;
+            msgOverlay.style.display = 'flex';
+        }
+
+        btnCloseMsg.onclick = () => {
+            msgOverlay.style.display = 'none';
+            if (msgCallback) { msgCallback(); msgCallback = null; }
+        };
+
+        // FIX #14: Pakai addEventListener, bukan onclick inline di HTML
+        btnReset.addEventListener('click', resetGame);
+
+        // =====================================================================
+        // GAMEPLAY
+        // =====================================================================
+        btnRoll.addEventListener('click', async () => {
+            if (isMoving) return;
+            isMoving = true;
+            btnRoll.disabled = true;
+
+            diceEl.classList.add('rolling');
+            diceEl.textContent = '🎲';
+            await new Promise(r => setTimeout(r, 600));
+
+            const roll = Math.floor(Math.random() * 6) + 1;
+            diceEl.classList.remove('rolling');
+            diceEl.textContent = roll;
+
+            await movePlayer(roll);
+        });
+
+        async function movePlayer(steps) {
+            const myGameId = gameId; // Capture game ID — jika berubah saat animasi, berarti game direset
+            const p = players[turnIndex];
+            const start = p.pos;
+            const target = start + steps;
+
+            let bounce = false;
+            let finalTarget = target;
+            if (target > TOTAL_CELLS) {
+                const over = target - TOTAL_CELLS;
+                finalTarget = TOTAL_CELLS - over;
+                bounce = true;
+            }
+
+            let current = start;
+            let moveDir = 1;
+            const totalStepsToAnimate = bounce
+                ? (TOTAL_CELLS - start) + (TOTAL_CELLS - finalTarget)
+                : steps;
+
+            for (let i = 0; i < totalStepsToAnimate; i++) {
+                // FIX #1 (v2): Cek apakah game sudah direset (gameId berubah)
+                if (gameId !== myGameId) return;
+
+                if (current === TOTAL_CELLS) moveDir = -1;
+                current += moveDir;
+                p.pos = current;
+                updateTokenPositions();
+                await new Promise(r => setTimeout(r, 300));
+            }
+
+            p.pos = finalTarget;
+
+            // Abort jika game direset saat animasi sedang jalan
+            if (gameId !== myGameId) return;
+
+            // Cek Menang
+            if (p.pos === TOTAL_CELLS) {
+                showMessage(
+                    '🎉 SELAMAT!',
+                    `<b>${p.name}</b> berhasil mencapai garis akhir dan memenangkan permainan! GGWP! 😎🔥`,
+                    () => resetGame()
+                );
+                return;
+            }
+
+            // FIX #5: Cek eksplisit !== undefined
+            if (boardMap[p.pos] !== undefined) {
+                triggerMathEncounter(p, boardMap[p.pos]);
+            } else {
+                nextTurn();
+            }
+        }
+
+        // =====================================================================
+        // APPLY TURN UI
+        // FIX #8: Tidak ada lagi string parsing — pakai structured data langsung
+        // =====================================================================
+        function applyTurnUI() {
+            const p = players[turnIndex];
+            // Langsung pakai p.name dan p.colorName — bersih, tanpa split/replace
+            turnIndicator.textContent = `${p.name} (${p.colorName})`;
+            document.documentElement.style.setProperty('--active-player-color', p.color);
+
+            diceEl.textContent = '🎲';
+            btnRoll.disabled = false;
+            isMoving = false;
+
+            players.forEach((pl, idx) => {
+                pl.statBox.classList.toggle('inactive', idx !== turnIndex);
+            });
+        }
+
+        function nextTurn() {
+            highlightPath(null);
+            turnIndex = (turnIndex + 1) % players.length;
+            applyTurnUI();
+        }
+
+        // =====================================================================
+        // MATH QUIZ — PROCEDURAL GENERATION
+        // =====================================================================
+        function generateFractionQuestion(difficulty) {
+            const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
+            const gcd = (a, b) => b === 0 ? a : gcd(b, a % b);
+            const simplify = (n, d) => {
+                if (n === 0) return "0";
+                const g = gcd(Math.abs(n), Math.abs(d));
+                const sn = Math.abs(n / g);
+                const sd = Math.abs(d / g);
+                return sd === 1 ? `${sn}` : `${sn}/${sd}`;
+            };
+
+            let qStr = "", ansN = 1, ansD = 1, timer = 15;
+
+            if (difficulty === 1) {
+                timer = 15;
+                const d = rand(4, 10);
+                if (Math.random() > 0.5) {
+                    const n1 = rand(1, d - 1), n2 = rand(1, d - 1);
+                    qStr = `${n1}/${d} + ${n2}/${d}`;
+                    ansN = n1 + n2; ansD = d;
+                } else {
+                    const n1 = rand(2, d - 1), n2 = rand(1, n1 - 1);
+                    qStr = `${n1}/${d} - ${n2}/${d}`;
+                    ansN = n1 - n2; ansD = d;
+                }
+            } else if (difficulty === 2) {
+                timer = 30;
+                let pairs = [[2, 4], [3, 6], [2, 8], [4, 8], [5, 10]];
+                let [d1, d2] = pairs[rand(0, pairs.length - 1)];
+                if (Math.random() > 0.5) [d1, d2] = [d2, d1];
+                let n1 = rand(1, d1 - 1), n2 = rand(1, d2 - 1);
+                if (Math.random() > 0.5) {
+                    qStr = `${n1}/${d1} + ${n2}/${d2}`;
+                    ansN = (n1 * d2) + (n2 * d1); ansD = d1 * d2;
+                } else {
+                    if (n1 / d1 < n2 / d2) { [n1, d1, n2, d2] = [n2, d2, n1, d1]; }
+                    qStr = `${n1}/${d1} - ${n2}/${d2}`;
+                    ansN = (n1 * d2) - (n2 * d1); ansD = d1 * d2;
+                }
+            } else {
+                timer = 60;
+                const d1 = rand(2, 5), d2 = rand(2, 5);
+                const n1 = rand(1, d1 - 1) || 1, n2 = rand(1, d2 - 1) || 1;
+                if (Math.random() > 0.5) {
+                    qStr = `${n1}/${d1} × ${n2}/${d2}`;
+                    ansN = n1 * n2; ansD = d1 * d2;
+                } else {
+                    qStr = `${n1}/${d1} ÷ ${n2}/${d2}`;
+                    ansN = n1 * d2; ansD = d1 * n2;
+                }
+            }
+
+            const correctStr = simplify(ansN, ansD);
+            const optionsSet = new Set([correctStr]);
+
+            // FIX #6: Guard max iteration + range lebih lebar buat distractor yang lebih bervariasi
+            let maxAttempts = 300;
+            while (optionsSet.size < 4 && maxAttempts-- > 0) {
+                let dn = ansN + rand(-6, 6);
+                let dd = ansD + rand(-4, 4);
+                if (dd <= 0) dd = rand(1, 8);
+                if (dn <= 0) dn = rand(1, 8);
+                const distStr = simplify(dn, dd);
+                if (distStr !== correctStr) optionsSet.add(distStr);
+            }
+
+            // Fallback kalau loop masih stuck (extremely unlikely tapi aman)
+            const fallbacks = ['1/3', '2/5', '3/7', '5/8', '7/9', '4/11', '3/5', '5/6'];
+            let fi = 0;
+            while (optionsSet.size < 4) {
+                const fb = fallbacks[fi++ % fallbacks.length];
+                if (fb !== correctStr) optionsSet.add(fb);
+            }
+
+            const options = Array.from(optionsSet).sort(() => Math.random() - 0.5);
+            return { question: qStr, options, correct: options.indexOf(correctStr), timer };
+        }
+
+        function highlightPath(startCell) {
+            document.querySelectorAll('.svg-path').forEach(el => el.classList.remove('active'));
+            if (startCell) {
+                const el = document.getElementById(`path-${startCell}`);
+                if (el) el.classList.add('active');
+            }
+        }
+
+        function formatFraction(str) {
+            return str.replace(/(\d+)\/(\d+)/g, (_, n, d) =>
+                `<span class="frac"><span class="top">${n}</span><span>${d}</span></span>`
+            );
+        }
+
+        function triggerMathEncounter(player, targetCell) {
+            isAnswerHandled = false; // FIX bonus: Reset guard setiap soal baru
+
+            const isLadder = targetCell > player.pos;
+            highlightPath(player.pos);
+
+            let diff = 1;
+            if (player.pos > 33 && player.pos <= 66) diff = 2;
+            if (player.pos > 66) diff = 3;
+
+            const qObj = generateFractionQuestion(diff);
+            const overlay = document.getElementById('quiz-overlay');
+            const typeEl = document.getElementById('quiz-type');
+            const qEl = document.getElementById('question-display');
+            const optContainer = document.getElementById('options-container');
+
+            typeEl.textContent = isLadder ? '🪜 TANTANGAN TANGGA!' : '🐍 JEBAKAN ULAR!';
+            typeEl.className = isLadder ? 'type-ladder' : 'type-snake';
+            qEl.innerHTML = formatFraction(qObj.question);
+            optContainer.innerHTML = '';
+
+            qObj.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-option';
+                btn.innerHTML = formatFraction(opt);
+                btn.addEventListener('click', () => handleAnswer(idx, qObj.correct, player, isLadder, targetCell));
+                optContainer.appendChild(btn);
+            });
+
+            overlay.style.display = 'flex';
+            startTimer(qObj.timer, () => handleAnswer(-1, qObj.correct, player, isLadder, targetCell));
+        }
+
+        // FIX #3 + FIX #9: clearInterval di awal + gunakan Date.now() untuk akurasi timer
+        function startTimer(duration, timeoutCallback) {
+            clearInterval(timerInterval); // Pastikan tidak ada interval sebelumnya yang masih jalan
+            const bar = document.getElementById('timer-bar');
+            bar.style.width = '100%';
+            bar.style.backgroundColor = '#22c55e';
+
+            const startTime = Date.now();
+
+            timerInterval = setInterval(() => {
+                const elapsed = (Date.now() - startTime) / 1000;
+                const timeLeft = Math.max(0, duration - elapsed);
+                const pct = (timeLeft / duration) * 100;
+
+                bar.style.width = `${pct}%`;
+                if (pct <= 30) bar.style.backgroundColor = '#ef4444';
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    timeoutCallback();
+                }
+            }, 80); // 80ms tick untuk lebih responsif
+        }
+
+        async function handleAnswer(selectedIdx, correctIdx, player, isLadder, targetCell) {
+            // FIX bonus: Guard — cegah dipanggil dua kali (timer + klik bersamaan)
+            if (isAnswerHandled) return;
+            isAnswerHandled = true;
+
+            clearInterval(timerInterval);
+
+            const buttons = document.querySelectorAll('.btn-option');
+            buttons.forEach(b => b.disabled = true);
+
+            const isCorrect = selectedIdx === correctIdx;
+            const isTimeout = selectedIdx === -1;
+
+            if (!isTimeout) {
+                buttons[selectedIdx].classList.add(isCorrect ? 'correct' : 'wrong');
+            }
+            if (!isCorrect) {
+                buttons[correctIdx].classList.add('correct');
+            }
+
+            await new Promise(r => setTimeout(r, 1500));
+            document.getElementById('quiz-overlay').style.display = 'none';
+
+            let title, msg, shouldMove = false;
+
+            if (isLadder) {
+                if (isCorrect) {
+                    title = '✅ JAWABAN BENAR!';
+                    msg = 'Lu dapet akses naik tangga, coy! 🚀';
+                    shouldMove = true;
+                } else {
+                    title = isTimeout ? '⏰ WAKTU HABIS!' : '❌ JAWABAN SALAH!';
+                    msg = 'Sayang banget, lu gagal naik tangga. Stay di sini dulu ya. 😢';
+                }
+            } else {
+                if (isCorrect) {
+                    title = '✅ JAWABAN BENAR!';
+                    msg = 'Pinter! Lu berhasil jinakin ularnya, nggak perlu turun. 😎';
+                } else {
+                    title = isTimeout ? '⏰ WAKTU HABIS!' : '❌ JAWABAN SALAH!';
+                    msg = 'Waduh, lu kena gigit ular dan meluncur turun! 📉';
+                    shouldMove = true;
+                }
+            }
+
+            showMessage(title, msg, async () => {
+                if (shouldMove) {
+                    player.pos = targetCell;
+                    updateTokenPositions();
+                    await new Promise(r => setTimeout(r, 600));
+                }
+                nextTurn();
+            });
+        }
+
+        // =====================================================================
+        // RESET GAME
+        // FIX #1 (v2): gameId++ untuk membatalkan semua async movePlayer loop yang sedang jalan
+        // FIX #2: updateTokenPositions(true) — reset posisi instan, bukan animasi
+        // =====================================================================
+        function resetGame() {
+            gameId++;                    // Invalidate semua movePlayer loop yang sedang jalan
+            clearInterval(timerInterval);
+            msgCallback = null;
+
+            // Tutup semua overlay yang mungkin masih terbuka
+            document.getElementById('quiz-overlay').style.display = 'none';
+            document.getElementById('msg-overlay').style.display = 'none';
+
+            highlightPath(null);
+
+            players.forEach(p => {
+                p.pos = 1;
+                p.ui.textContent = '1';
+            });
+
+            turnIndex = 0;
+
+            // FIX #2: instant = true — tidak animasi balik ke kotak 1
+            updateTokenPositions(true);
+            applyTurnUI();
+        }
+
+        // =====================================================================
+        // START
+        // =====================================================================
+        initGame();
+
+    </script>
+</body>
+
+</html>

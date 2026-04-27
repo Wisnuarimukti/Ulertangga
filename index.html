@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ular Tangga Math Challenge</title>
+
+    <!-- Font: Nunito — lebih playful untuk game edukasi -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="game-wrapper">
+
+    <!-- Papan Permainan -->
+    <div id="board-container">
+        <div id="board"></div>
+        <svg id="svg-layer"></svg>
+        <div id="tokens-container"></div>
+    </div>
+
+    <!-- Panel Samping -->
+    <div id="sidebar">
+        <div class="info-card">
+            <div style="color:#64748b; font-size:0.9em; text-transform:uppercase; letter-spacing:1px;">
+                Giliran Saat Ini
+            </div>
+            <div id="turn-indicator">Pemain 1 (Biru)</div>
+        </div>
+
+        <div id="dice-container">
+            <div id="dice">🎲</div>
+        </div>
+
+        <button id="btn-roll" class="btn-primary">Lempar Dadu</button>
+
+        <div class="stats" id="stats-container"></div>
+
+        <button id="btn-reset">Reset Permainan</button>
+    </div>
+</div>
+
+<!-- Modal: Pesan Kustom (menggantikan alert()) -->
+<div class="overlay" id="msg-overlay">
+    <div class="modal-box">
+        <div id="msg-title">Judul</div>
+        <div id="msg-body">Pesan detail di sini...</div>
+        <button class="btn-close-msg" id="btn-close-msg">OK Lanjut</button>
+    </div>
+</div>
+
+<!-- Modal: Kuis Matematika -->
+<div class="overlay" id="quiz-overlay">
+    <div class="modal-box">
+        <div id="timer-bar-container">
+            <div id="timer-bar"></div>
+        </div>
+        <div id="quiz-type">Loading...</div>
+        <div id="question-display"></div>
+        <div class="options-grid" id="options-container"></div>
+    </div>
+</div>
+
+<!--
+    type="module" bersifat deferred secara default —
+    DOM dijamin sudah siap saat game.js dieksekusi.
+    ES Modules butuh HTTP server (bukan file://).
+    Cara run lokal: python3 -m http.server 8080
+-->
+<script type="module" src="js/game.js"></script>
+
+</body>
+</html>

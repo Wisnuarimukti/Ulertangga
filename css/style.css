@@ -1,0 +1,458 @@
+/* ============================================================
+   style.css — Semua styles Ular Tangga Math Challenge
+   ============================================================ */
+
+:root {
+    --primary: #4f46e5;
+    --secondary: #f59e0b;
+    --bg-color: #f1f5f9;
+    --cell-size: min(8.5vh, 8.5vw);
+    --text-dark: #1e293b;
+    --active-player-color: #3b82f6;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Nunito', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-color);
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: var(--text-dark);
+    padding: 10px;
+}
+
+/* ---- LAYOUT ---- */
+#game-wrapper {
+    display: flex;
+    gap: 30px;
+    background: white;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 100%;
+}
+
+/* ---- PAPAN ---- */
+#board-container {
+    position: relative;
+    background: #e2e8f0;
+    padding: 5px;
+    border-radius: 10px;
+    border: 4px solid var(--active-player-color);
+    transition: border-color 0.4s ease;
+}
+
+#board {
+    display: grid;
+    grid-template-columns: repeat(10, var(--cell-size));
+    grid-template-rows: repeat(10, var(--cell-size));
+    gap: 2px;
+}
+
+.cell {
+    background: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: 800;
+    font-size: calc(var(--cell-size) * 0.35);
+    color: #94a3b8;
+    position: relative;
+    border-radius: 4px;
+}
+
+.cell.start {
+    background-color: #bbf7d0;
+    color: #166534;
+}
+
+.cell.finish {
+    background-color: #fecaca;
+    color: #991b1b;
+}
+
+.cell.snake {
+    background-color: #fef08a;
+    border: 2px solid #ca8a04;
+    color: #ca8a04;
+}
+
+.cell.ladder {
+    background-color: #bae6fd;
+    border: 2px solid #0284c7;
+    color: #0284c7;
+}
+
+/* ---- SVG LAYER ---- */
+#svg-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.svg-path {
+    opacity: 0.25;
+    transition: opacity 0.4s ease, filter 0.4s ease;
+}
+
+.svg-path.active {
+    opacity: 1;
+    filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.4));
+}
+
+/* ---- BIDAK ---- */
+#tokens-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.player-token {
+    width: calc(var(--cell-size) * 0.45);
+    height: calc(var(--cell-size) * 0.45);
+    border-radius: 50%;
+    position: absolute;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 10;
+    border: 3px solid white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+    transform: translate(-50%, -50%);
+}
+
+/* ---- SIDEBAR ---- */
+#sidebar {
+    width: clamp(240px, 30vw, 300px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 1;
+}
+
+.info-card {
+    width: 100%;
+    background: #f8fafc;
+    padding: 15px;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+}
+
+#turn-indicator {
+    font-size: 1.4em;
+    font-weight: bold;
+    margin-top: 5px;
+    color: var(--active-player-color);
+    transition: color 0.3s;
+}
+
+/* ---- STATS ---- */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: 10px;
+    width: 100%;
+    font-size: 0.95em;
+}
+
+.stat-box {
+    background: white;
+    padding: 10px;
+    border-radius: 10px;
+    border: 2px solid;
+    font-weight: bold;
+    text-align: left;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.4s ease;
+}
+
+.stat-label {
+    font-size: 0.82em;
+    opacity: 0.75;
+    display: block;
+}
+
+.stat-value {
+    font-size: 1.5em;
+    font-weight: 800;
+    display: block;
+    margin-top: 2px;
+}
+
+.stat-box.inactive {
+    filter: grayscale(100%);
+    opacity: 0.4;
+    transform: scale(0.95);
+}
+
+/* ---- DADU ---- */
+#dice-container {
+    perspective: 800px;
+    margin: 10px 0;
+}
+
+#dice {
+    width: 70px;
+    height: 70px;
+    background: white;
+    border: 3px solid var(--text-dark);
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5em;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+    transition: transform 0.4s ease;
+}
+
+#dice.rolling {
+    animation: rollDiceAnim 0.6s infinite linear;
+}
+
+@keyframes rollDiceAnim {
+    0% {
+        transform: rotateX(0deg) rotateY(0deg) scale(1);
+    }
+
+    50% {
+        transform: rotateX(180deg) rotateY(180deg) scale(1.2);
+    }
+
+    100% {
+        transform: rotateX(360deg) rotateY(360deg) scale(1);
+    }
+}
+
+/* ---- TOMBOL ---- */
+button.btn-primary {
+    background-color: var(--active-player-color);
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    font-size: 1.2em;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    width: 100%;
+    transition: transform 0.1s, background-color 0.3s, filter 0.2s;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.3);
+    font-family: inherit;
+}
+
+button.btn-primary:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+button.btn-primary:disabled {
+    background: #cbd5e1 !important;
+    box-shadow: 0 4px 0 #94a3b8;
+    cursor: not-allowed;
+}
+
+button.btn-primary:hover:not(:disabled) {
+    filter: brightness(0.85);
+}
+
+#btn-reset {
+    background: none;
+    border: none;
+    color: #94a3b8;
+    text-decoration: underline;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.9em;
+}
+
+#btn-reset:hover {
+    color: #64748b;
+}
+
+/* ---- OVERLAY / MODAL ---- */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.85);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    backdrop-filter: blur(4px);
+}
+
+.modal-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+    animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes popIn {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#msg-title {
+    font-size: 1.5em;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#msg-body {
+    font-size: 1.1em;
+    color: #475569;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.btn-close-msg {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-size: 1.1em;
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.btn-close-msg:hover {
+    filter: brightness(0.9);
+}
+
+/* ---- QUIZ MODAL ---- */
+#timer-bar-container {
+    width: 100%;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+#timer-bar {
+    height: 100%;
+    width: 100%;
+    background: #22c55e;
+    transition: width 0.1s linear, background-color 0.3s;
+}
+
+#quiz-type {
+    font-weight: bold;
+    font-size: 1.2em;
+    margin-bottom: 15px;
+}
+
+.type-ladder {
+    color: #0284c7;
+}
+
+.type-snake {
+    color: #ca8a04;
+}
+
+#question-display {
+    font-size: 1.8em;
+    margin-bottom: 30px;
+    font-weight: 700;
+    color: var(--text-dark);
+}
+
+/* Tampilan pecahan (fraksi) */
+.frac {
+    display: inline-block;
+    text-align: center;
+    vertical-align: middle;
+    margin: 0 5px;
+    font-size: 0.9em;
+}
+
+.frac>span {
+    display: block;
+    padding: 2px;
+}
+
+.frac>span.top {
+    border-bottom: 2px solid var(--text-dark);
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.btn-option {
+    background: #f8fafc;
+    border: 2px solid #cbd5e1;
+    padding: 15px;
+    font-size: 1.3em;
+    font-weight: bold;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: inherit;
+}
+
+.btn-option:hover:not(:disabled) {
+    background: #e0e7ff;
+    border-color: var(--primary);
+}
+
+.btn-option.correct {
+    background: #dcfce3;
+    border-color: #22c55e;
+    color: #166534;
+}
+
+.btn-option.wrong {
+    background: #fee2e2;
+    border-color: #ef4444;
+    color: #991b1b;
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 600px) {
+    #game-wrapper {
+        padding: 15px;
+        gap: 15px;
+    }
+
+    #sidebar {
+        width: 100%;
+    }
+
+    .stats {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}

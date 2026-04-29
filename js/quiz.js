@@ -19,13 +19,17 @@ import { showMessage, nextTurn, formatFraction } from './ui.js';
 // --- PUBLIC ---
 
 /**
- * Load soal dari JSON, simpan ke state, lalu init antrian per kotak.
- * Dipanggil sekali saat initGame().
+ * Load soal ke state, lalu init antrian per kotak.
+ * @param {Object|null} customData — jika ada, pakai ini; jika null, fetch default JSON.
  */
-export async function loadQuestions() {
-    const res  = await fetch('data/questions.json');
-    const data = await res.json();
-    state.questionBank = data;
+export async function loadQuestions(customData = null) {
+    if (customData) {
+        state.questionBank = customData;
+    } else {
+        const res  = await fetch('data/questions.json');
+        const data = await res.json();
+        state.questionBank = data;
+    }
     _initQueues();
 }
 

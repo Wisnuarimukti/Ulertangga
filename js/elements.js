@@ -23,3 +23,13 @@ export const questionDisplay  = document.getElementById('question-display');
 export const optionsContainer = document.getElementById('options-container');
 export const svgLayer         = document.getElementById('svg-layer');
 export const boardContainer   = document.getElementById('board-container');
+
+// Setup overlay
+export const setupOverlay     = document.getElementById('setup-overlay');
+export const gameWrapper      = document.getElementById('game-wrapper');
+export const uploadZone       = document.getElementById('upload-zone');
+export const csvInput         = document.getElementById('csv-input');
+export const uploadStatus     = document.getElementById('upload-status');
+export const btnDownloadTpl   = document.getElementById('btn-download-template');
+export const btnStartCustom   = document.getElementById('btn-start-custom');
+export const btnStartDefault  = document.getElementById('btn-start-default');

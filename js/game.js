@@ -4,23 +4,138 @@
 //
 // Dependency tree (tidak ada circular):
 //   constants ← state ← elements ← svg ← board ← ui ← quiz ← game
+//                                                csv-parser ←↗
 // ============================================================
 
 import { playerColors, boardMap, TOTAL_CELLS } from './constants.js';
 import { state }                                from './state.js';
 import { btnRoll, btnReset, btnCloseMsg,
          diceEl, tokensContainer, statsContainer,
-         msgOverlay }                           from './elements.js';
+         msgOverlay, setupOverlay, gameWrapper,
+         uploadZone, csvInput, uploadStatus,
+         btnDownloadTpl, btnStartCustom,
+         btnStartDefault }                     from './elements.js';
 import { initBoard, updateTokenPositions }      from './board.js';
 import { highlightPath }                        from './svg.js';
 import { applyTurnUI, showMessage, nextTurn }   from './ui.js';
 import { loadQuestions, resetQuestionQueues,
          triggerMathEncounter }                 from './quiz.js';
+import { parseCSV, jsonToCSV }                 from './csv-parser.js';
+
+// Parsed custom data dari CSV (null = pakai default)
+let pendingCustomData = null;
+
+// ============================================================
+// SETUP SCREEN
+// ============================================================
+
+// --- Download Template ---
+btnDownloadTpl.addEventListener('click', async () => {
+    btnDownloadTpl.disabled = true;
+    btnDownloadTpl.textContent = '⏳ Memproses...';
+
+    try {
+        const res  = await fetch('data/questions.json');
+        const json = await res.json();
+        const csv  = jsonToCSV(json);
+
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url  = URL.createObjectURL(blob);
+        const a    = document.createElement('a');
+        a.href     = url;
+        a.download = 'template_soal.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+    } catch (e) {
+        console.error('Gagal download template:', e);
+    }
+
+    btnDownloadTpl.disabled = false;
+    btnDownloadTpl.textContent = '📥 Download Template CSV';
+});
+
+// --- Upload Zone: Click ---
+uploadZone.addEventListener('click', () => csvInput.click());
+
+// --- Upload Zone: Drag & Drop ---
+uploadZone.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    uploadZone.classList.add('drag-over');
+});
+uploadZone.addEventListener('dragleave', () => {
+    uploadZone.classList.remove('drag-over');
+});
+uploadZone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    uploadZone.classList.remove('drag-over');
+    const file = e.dataTransfer.files[0];
+    if (file) _processCSVFile(file);
+});
+
+// --- File Input change ---
+csvInput.addEventListener('change', () => {
+    const file = csvInput.files[0];
+    if (file) _processCSVFile(file);
+});
+
+// --- Process CSV File ---
+function _processCSVFile(file) {
+    if (!file.name.endsWith('.csv')) {
+        _setUploadStatus('error', '❌ File harus berformat .csv');
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        const result = parseCSV(e.target.result);
+
+        if (result.success) {
+            pendingCustomData = result.data;
+
+            // Hitung total soal
+            let totalQ = 0;
+            for (const arr of Object.values(result.data)) totalQ += arr.length;
+
+            _setUploadStatus('success',
+                `✅ <b>${file.name}</b> — ${totalQ} soal berhasil dimuat!`
+            );
+            btnStartCustom.disabled = false;
+        } else {
+            pendingCustomData = null;
+            btnStartCustom.disabled = true;
+
+            const errMsg = result.errors.slice(0, 5).join('<br>');
+            const moreCount = result.errors.length > 5
+                ? `<br>...dan ${result.errors.length - 5} error lainnya.`
+                : '';
+            _setUploadStatus('error',
+                `⚠️ CSV tidak valid:<br>${errMsg}${moreCount}`
+            );
+        }
+    };
+    reader.readAsText(file);
+}
+
+function _setUploadStatus(type, html) {
+    uploadStatus.innerHTML   = html;
+    uploadStatus.className   = `upload-status ${type}`;
+    uploadStatus.style.display = 'block';
+}
+
+// --- Start Buttons ---
+btnStartDefault.addEventListener('click', () => _startGame(null));
+btnStartCustom.addEventListener('click', () => _startGame(pendingCustomData));
+
+async function _startGame(customData) {
+    setupOverlay.style.display = 'none';
+    gameWrapper.style.display  = 'flex';
+    await initGame(customData);
+}
 
 // ============================================================
 // INIT GAME
 // ============================================================
-async function initGame() {
+async function initGame(customData = null) {
     tokensContainer.innerHTML = '';
     statsContainer.innerHTML  = '';
     state.players             = [];
@@ -62,7 +177,7 @@ async function initGame() {
         });
     });
 
-    await loadQuestions();
+    await loadQuestions(customData);
     initBoard();
     applyTurnUI();
 }
@@ -178,6 +293,7 @@ btnCloseMsg.addEventListener('click', () => {
 });
 
 // ============================================================
-// START
+// START — Tampilkan setup screen, game dimulai setelah user pilih
 // ============================================================
-initGame();
+// Setup overlay sudah visible by default (di HTML).
+// Game wrapper di-hide sampai user klik start.

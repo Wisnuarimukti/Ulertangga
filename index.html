@@ -14,7 +14,42 @@
 </head>
 <body>
 
-<div id="game-wrapper">
+<!-- Setup Screen: Upload Soal atau Mulai Default -->
+<div id="setup-overlay">
+    <div class="setup-card">
+        <div class="setup-icon">🎲</div>
+        <h1 class="setup-title">Ular Tangga Math Challenge</h1>
+        <p class="setup-desc">
+            Upload soal kustom dalam format CSV, atau langsung main dengan soal default.
+        </p>
+
+        <button id="btn-download-template" class="btn-template">
+            📥 Download Template CSV
+        </button>
+
+        <div id="upload-zone" class="upload-zone">
+            <div class="upload-icon">📤</div>
+            <div class="upload-text">
+                Drag & drop file CSV di sini<br>
+                <span class="upload-hint">atau klik untuk pilih file</span>
+            </div>
+            <input type="file" id="csv-input" accept=".csv" hidden>
+        </div>
+
+        <div id="upload-status" class="upload-status"></div>
+
+        <div class="setup-buttons">
+            <button id="btn-start-custom" class="btn-start btn-start-custom" disabled>
+                🚀 Mulai dengan Soal Custom
+            </button>
+            <button id="btn-start-default" class="btn-start btn-start-default">
+                ▶️ Mulai dengan Soal Default
+            </button>
+        </div>
+    </div>
+</div>
+
+<div id="game-wrapper" style="display:none;">
 
     <!-- Papan Permainan -->
     <div id="board-container">

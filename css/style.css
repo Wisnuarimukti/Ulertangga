@@ -441,6 +441,194 @@ button.btn-primary:hover:not(:disabled) {
     color: #991b1b;
 }
 
+/* ---- SETUP SCREEN ---- */
+#setup-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #1e1b4b 0%, #312e81 40%, #4338ca 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.setup-card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.setup-icon {
+    font-size: 3.5em;
+    margin-bottom: 5px;
+}
+
+.setup-title {
+    font-size: 1.6em;
+    font-weight: 900;
+    color: var(--text-dark);
+    margin: 0 0 8px;
+}
+
+.setup-desc {
+    color: #64748b;
+    font-size: 0.95em;
+    margin: 0 0 20px;
+    line-height: 1.5;
+}
+
+.btn-template {
+    display: inline-block;
+    background: #f0f9ff;
+    border: 2px solid #bae6fd;
+    color: #0284c7;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 0.95em;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+    margin-bottom: 20px;
+}
+
+.btn-template:hover {
+    background: #e0f2fe;
+    border-color: #7dd3fc;
+    transform: translateY(-1px);
+}
+
+.btn-template:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+.upload-zone {
+    border: 3px dashed #cbd5e1;
+    border-radius: 16px;
+    padding: 30px 20px;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #f8fafc;
+    margin-bottom: 15px;
+}
+
+.upload-zone:hover {
+    border-color: #818cf8;
+    background: #eef2ff;
+}
+
+.upload-zone.drag-over {
+    border-color: #4f46e5;
+    background: #e0e7ff;
+    transform: scale(1.02);
+}
+
+.upload-icon {
+    font-size: 2.2em;
+    margin-bottom: 8px;
+}
+
+.upload-text {
+    color: #475569;
+    font-size: 0.95em;
+    font-weight: 600;
+    line-height: 1.6;
+}
+
+.upload-hint {
+    color: #94a3b8;
+    font-size: 0.85em;
+    font-weight: 400;
+}
+
+.upload-status {
+    display: none;
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-size: 0.88em;
+    line-height: 1.5;
+    text-align: left;
+    margin-bottom: 15px;
+}
+
+.upload-status.success {
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.upload-status.error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+.setup-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn-start {
+    padding: 14px 24px;
+    border: none;
+    border-radius: 14px;
+    font-size: 1.05em;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.2s;
+}
+
+.btn-start-custom {
+    background: var(--primary);
+    color: white;
+    box-shadow: 0 4px 0 #3730a3;
+}
+
+.btn-start-custom:hover:not(:disabled) {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.btn-start-custom:active:not(:disabled) {
+    transform: translateY(4px);
+    box-shadow: none;
+}
+
+.btn-start-custom:disabled {
+    background: #cbd5e1;
+    box-shadow: 0 4px 0 #94a3b8;
+    cursor: not-allowed;
+    color: #94a3b8;
+}
+
+.btn-start-default {
+    background: #f1f5f9;
+    color: #475569;
+    border: 2px solid #e2e8f0;
+}
+
+.btn-start-default:hover {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+    transform: translateY(-1px);
+}
+
+.btn-start-default:active {
+    transform: translateY(2px);
+}
+
 /* ---- RESPONSIVE ---- */
 @media (max-width: 600px) {
     #game-wrapper {
@@ -454,5 +642,17 @@ button.btn-primary:hover:not(:disabled) {
 
     .stats {
         grid-template-columns: repeat(3, 1fr);
+    }
+
+    .setup-card {
+        padding: 25px 20px;
+    }
+
+    .setup-title {
+        font-size: 1.3em;
+    }
+
+    .upload-zone {
+        padding: 20px 15px;
     }
 }

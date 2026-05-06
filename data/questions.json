@@ -1,142 +1,1142 @@
 {
   "2": [
-    { "question": "1/5 + 2/5", "options": ["3/5", "2/5", "4/5", "1/5"], "correct": 0, "timer": 15 },
-    { "question": "3/8 + 2/8", "options": ["1/4", "5/8", "3/8", "7/8"], "correct": 1, "timer": 15 },
-    { "question": "4/7 - 2/7", "options": ["1/7", "3/7", "2/7", "6/7"], "correct": 2, "timer": 15 },
-    { "question": "3/10 + 1/10", "options": ["2/5", "3/10", "1/5", "1/2"], "correct": 0, "timer": 15 },
-    { "question": "7/9 - 4/9", "options": ["2/9", "4/9", "2/3", "1/3"], "correct": 3, "timer": 15 }
+    {
+      "question": "Petani memanen 150 kg padi pada hari pertama dan 220 kg pada hari kedua. Berapa total panen selama dua hari?",
+      "options": [
+        "360 kg",
+        "370 kg",
+        "380 kg",
+        "270 kg"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Sebuah pabrik memproduksi 340 sepatu dan 125 sandal. Berapa total alas kaki yang diproduksi?",
+      "options": [
+        "465 pasang",
+        "455 pasang",
+        "475 pasang",
+        "445 pasang"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Perpustakaan memiliki 500 buku pelajaran dan 350 buku cerita. Berapa jumlah seluruh buku di perpustakaan?",
+      "options": [
+        "800 buku",
+        "900 buku",
+        "850 buku",
+        "750 buku"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Toko menjual 275 piring dan 115 gelas. Berapa total barang pecah belah yang terjual?",
+      "options": [
+        "380 barang",
+        "400 barang",
+        "370 barang",
+        "390 barang"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Jarak dari rumah ke taman adalah 420 meter, dan dari taman ke sekolah adalah 230 meter. Berapa total jaraknya?",
+      "options": [
+        "640 meter",
+        "660 meter",
+        "650 meter",
+        "630 meter"
+      ],
+      "correct": 2,
+      "timer": 60
+    }
   ],
   "4": [
-    { "question": "2/6 + 1/6", "options": ["1/3", "1/2", "2/3", "5/6"], "correct": 1, "timer": 15 },
-    { "question": "5/7 - 2/7", "options": ["3/7", "2/7", "1/7", "5/7"], "correct": 0, "timer": 15 },
-    { "question": "1/4 + 2/4", "options": ["1/4", "1/2", "3/4", "1"], "correct": 2, "timer": 15 },
-    { "question": "3/8 + 1/8", "options": ["3/8", "1/2", "5/8", "1/4"], "correct": 1, "timer": 15 },
-    { "question": "5/6 - 2/6", "options": ["1/3", "1/2", "2/3", "5/6"], "correct": 1, "timer": 15 }
+    {
+      "question": "Sebuah toko memiliki persediaan 850 kg gula. Hari ini terjual 320 kg. Berapa sisa persediaan gula?",
+      "options": [
+        "520 kg",
+        "540 kg",
+        "530 kg",
+        "550 kg"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Budi memiliki 760 kelereng. Ia memberikan 240 kelereng kepada adiknya. Berapa sisa kelereng Budi?",
+      "options": [
+        "520 kelereng",
+        "510 kelereng",
+        "530 kelereng",
+        "540 kelereng"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Gudang menyimpan 900 bata. Telah digunakan untuk membangun dinding sebanyak 450 bata. Berapa sisa bata di gudang?",
+      "options": [
+        "440 bata",
+        "460 bata",
+        "400 bata",
+        "450 bata"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Penduduk sebuah desa berjumlah 650 jiwa. Jika 125 jiwa adalah laki-laki, berapa jumlah penduduk perempuan?",
+      "options": [
+        "515 jiwa",
+        "525 jiwa",
+        "535 jiwa",
+        "505 jiwa"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Jarak dua kota adalah 580 km. Sebuah mobil sudah menempuh 270 km. Berapa km lagi jarak yang harus ditempuh?",
+      "options": [
+        "300 km",
+        "320 km",
+        "290 km",
+        "310 km"
+      ],
+      "correct": 3,
+      "timer": 60
+    }
   ],
   "9": [
-    { "question": "2/5 + 1/5", "options": ["2/5", "4/5", "3/5", "1/5"], "correct": 2, "timer": 15 },
-    { "question": "3/4 - 1/4", "options": ["1/4", "1/2", "3/4", "1"], "correct": 1, "timer": 15 },
-    { "question": "2/9 + 4/9", "options": ["1/3", "5/9", "2/3", "7/9"], "correct": 2, "timer": 15 },
-    { "question": "5/6 - 1/6", "options": ["1/3", "1/2", "2/3", "5/6"], "correct": 2, "timer": 15 },
-    { "question": "1/8 + 3/8", "options": ["3/8", "1/2", "5/8", "1/4"], "correct": 1, "timer": 15 }
+    {
+      "question": "Peternak mengumpulkan telur sebanyak 120 butir, 150 butir, dan 200 butir dalam tiga hari. Berapa total telur?",
+      "options": [
+        "460 butir",
+        "470 butir",
+        "480 butir",
+        "450 butir"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Siswa menyumbangkan buku sebanyak 250 buku, 130 buku, dan 110 buku. Berapa jumlah total buku?",
+      "options": [
+        "490 buku",
+        "480 buku",
+        "500 buku",
+        "470 buku"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Pemasukan toko hari pertama 300 koin, hari kedua 400 koin, hari ketiga 150 koin. Berapa total pemasukan?",
+      "options": [
+        "750 koin",
+        "800 koin",
+        "850 koin",
+        "900 koin"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Pengunjung pameran hari Jumat 175 orang, Sabtu 225 orang, Minggu 100 orang. Berapa total pengunjung?",
+      "options": [
+        "500 orang",
+        "510 orang",
+        "490 orang",
+        "520 orang"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Panen apel dari tiga kebun berturut-turut adalah 210 kg, 320 kg, dan 140 kg. Berapa total panen apel?",
+      "options": [
+        "660 kg",
+        "680 kg",
+        "650 kg",
+        "670 kg"
+      ],
+      "correct": 3,
+      "timer": 60
+    }
   ],
   "17": [
-    { "question": "3/5 - 1/5", "options": ["1/5", "2/5", "3/5", "4/5"], "correct": 1, "timer": 15 },
-    { "question": "2/7 + 3/7", "options": ["5/7", "4/7", "6/7", "1/7"], "correct": 0, "timer": 15 },
-    { "question": "5/8 - 3/8", "options": ["1/4", "3/8", "1/2", "1/8"], "correct": 0, "timer": 15 },
-    { "question": "4/10 + 3/10", "options": ["3/5", "1/2", "7/10", "9/10"], "correct": 2, "timer": 15 },
-    { "question": "6/9 - 3/9", "options": ["2/9", "1/3", "2/3", "4/9"], "correct": 1, "timer": 15 }
+    {
+      "question": "Ibu memiliki 950 gram tepung. Digunakan membuat kue 300 gram dan roti 200 gram. Berapa sisa tepung Ibu?",
+      "options": [
+        "440 gram",
+        "460 gram",
+        "450 gram",
+        "430 gram"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Toko beras punya 800 kg. Terjual 250 kg ke pasar dan 150 kg ke swalayan. Berapa sisa beras?",
+      "options": [
+        "400 kg",
+        "380 kg",
+        "420 kg",
+        "390 kg"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Kawat sepanjang 750 meter dipotong 400 meter, lalu dipotong lagi 100 meter. Berapa sisa panjang kawat?",
+      "options": [
+        "260 meter",
+        "240 meter",
+        "250 meter",
+        "230 meter"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Panti asuhan mendapat donasi 680 buku. Diberikan ke anak SD 220 buku dan anak SMP 110 buku. Sisa donasi?",
+      "options": [
+        "340 buku",
+        "360 buku",
+        "330 buku",
+        "350 buku"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Bak air berisi 500 liter. Tumpah 125 liter pagi hari dan 125 liter siang hari. Sisa air?",
+      "options": [
+        "240 liter",
+        "260 liter",
+        "250 liter",
+        "270 liter"
+      ],
+      "correct": 2,
+      "timer": 60
+    }
   ],
   "20": [
-    { "question": "1/6 + 3/6", "options": ["1/2", "2/3", "5/6", "1/3"], "correct": 1, "timer": 15 },
-    { "question": "5/8 - 1/8", "options": ["3/8", "1/2", "5/8", "1/4"], "correct": 1, "timer": 15 },
-    { "question": "2/10 + 4/10", "options": ["2/5", "3/5", "1/2", "7/10"], "correct": 1, "timer": 15 },
-    { "question": "4/5 - 2/5", "options": ["1/5", "3/5", "2/5", "4/5"], "correct": 2, "timer": 15 },
-    { "question": "3/9 + 2/9", "options": ["5/9", "1/3", "7/9", "2/3"], "correct": 0, "timer": 15 }
+    {
+      "question": "Persediaan pensil 400 batang. Datang tambahan 150 batang. Terjual 200 batang. Berapa sisa pensil?",
+      "options": [
+        "340 batang",
+        "350 batang",
+        "360 batang",
+        "330 batang"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Di gudang ada 350 kg semen, pabrik memproduksi lagi 250 kg. Lalu dikirim ke proyek 100 kg. Sisa semen?",
+      "options": [
+        "500 kg",
+        "480 kg",
+        "520 kg",
+        "490 kg"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Penonton mula-mula 550 orang. Masuk lagi 120 orang. Lalu 300 orang pulang duluan. Sisa penonton?",
+      "options": [
+        "360 orang",
+        "380 orang",
+        "350 orang",
+        "370 orang"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Uang saku Budi 280 koin. Ayah memberi 320 koin. Budi membeli mainan 150 koin. Sisa koin Budi?",
+      "options": [
+        "440 koin",
+        "460 koin",
+        "450 koin",
+        "430 koin"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Peternakan memiliki 600 ekor ayam. Menetas lagi 200 ekor. Dijual 450 ekor. Sisa ayam?",
+      "options": [
+        "340 ekor",
+        "360 ekor",
+        "350 ekor",
+        "330 ekor"
+      ],
+      "correct": 2,
+      "timer": 60
+    }
   ],
   "28": [
-    { "question": "2/4 + 1/4", "options": ["1/2", "3/4", "1/4", "1"], "correct": 1, "timer": 15 },
-    { "question": "7/8 - 3/8", "options": ["3/8", "1/2", "5/8", "1/4"], "correct": 1, "timer": 15 },
-    { "question": "3/5 + 1/5", "options": ["2/5", "3/5", "4/5", "1"], "correct": 2, "timer": 15 },
-    { "question": "8/10 - 3/10", "options": ["3/10", "1/2", "7/10", "2/5"], "correct": 1, "timer": 15 },
-    { "question": "1/7 + 4/7", "options": ["5/7", "3/7", "6/7", "4/7"], "correct": 0, "timer": 15 }
+    {
+      "question": "Telur di toko ada 800 butir. Pecah 350 butir. Peternak mengirim lagi 150 butir. Total telur sekarang?",
+      "options": [
+        "590 butir",
+        "610 butir",
+        "600 butir",
+        "580 butir"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Sebuah drum berisi 750 liter air. Dipakai menyiram 250 liter. Lalu diisi ulang 100 liter. Isi air sekarang?",
+      "options": [
+        "580 liter",
+        "620 liter",
+        "590 liter",
+        "600 liter"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Kapas di pabrik 900 kg. Diambil untuk dipintal 400 kg. Datang kiriman baru 250 kg. Total kapas sekarang?",
+      "options": [
+        "740 kg",
+        "750 kg",
+        "760 kg",
+        "730 kg"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Terdapat 650 piring. Sebanyak 150 piring kotor dicuci. Kemudian dibeli lagi 300 piring baru. Total piring?",
+      "options": [
+        "790 piring",
+        "810 piring",
+        "800 piring",
+        "780 piring"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Penduduk RT berjumlah 500 jiwa. Pindah 220 jiwa dan ada pendatang baru 120 jiwa. Jumlah penduduk sekarang?",
+      "options": [
+        "400 jiwa",
+        "410 jiwa",
+        "390 jiwa",
+        "420 jiwa"
+      ],
+      "correct": 0,
+      "timer": 60
+    }
   ],
   "36": [
-    { "question": "1/2 + 1/4", "options": ["3/4", "1/4", "2/3", "1/3"], "correct": 0, "timer": 30 },
-    { "question": "1/3 + 1/6", "options": ["1/2", "2/9", "1/3", "2/3"], "correct": 0, "timer": 30 },
-    { "question": "3/4 - 1/2", "options": ["1/2", "1/4", "3/4", "1/3"], "correct": 1, "timer": 30 },
-    { "question": "2/3 + 1/6", "options": ["5/6", "1/3", "3/4", "2/3"], "correct": 0, "timer": 30 },
-    { "question": "5/8 - 1/4", "options": ["1/4", "3/8", "1/2", "5/8"], "correct": 1, "timer": 30 }
+    {
+      "question": "Petani padi memanen 1.500 kg pada hari pertama dan 2.200 kg pada hari kedua. Berapa total panen?",
+      "options": [
+        "3.800 kg",
+        "3.700 kg",
+        "3.600 kg",
+        "3.900 kg"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Sebuah pabrik memproduksi 3.400 sepatu dan 1.250 sandal. Berapa total alas kaki yang diproduksi?",
+      "options": [
+        "4.650 pasang",
+        "4.750 pasang",
+        "4.550 pasang",
+        "4.850 pasang"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Perpustakaan memiliki 5.000 buku pelajaran dan 3.500 buku cerita. Berapa jumlah seluruh buku?",
+      "options": [
+        "8.400 buku",
+        "8.600 buku",
+        "8.500 buku",
+        "8.300 buku"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Toko elektronik menjual 2.750 televisi dan 1.150 kulkas. Berapa total barang yang terjual?",
+      "options": [
+        "3.800 unit",
+        "4.000 unit",
+        "3.950 unit",
+        "3.900 unit"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Pembangunan jalan tahap satu sepanjang 4.200 meter dan tahap dua 2.300 meter. Berapa panjang jalan seluruhnya?",
+      "options": [
+        "6.400 meter",
+        "6.600 meter",
+        "6.500 meter",
+        "6.300 meter"
+      ],
+      "correct": 2,
+      "timer": 60
+    }
   ],
   "40": [
-    { "question": "1/3 + 1/4", "options": ["5/12", "7/12", "1/2", "2/3"], "correct": 1, "timer": 30 },
-    { "question": "1/2 + 1/6", "options": ["1/3", "2/3", "5/6", "1/2"], "correct": 1, "timer": 30 },
-    { "question": "3/4 - 1/8", "options": ["5/8", "3/8", "1/2", "7/8"], "correct": 0, "timer": 30 },
-    { "question": "2/5 + 1/10", "options": ["3/10", "1/2", "2/5", "7/10"], "correct": 1, "timer": 30 },
-    { "question": "5/6 - 1/3", "options": ["1/3", "1/2", "2/3", "1/6"], "correct": 1, "timer": 30 }
+    {
+      "question": "Sebuah toko memiliki persediaan 8.500 kg gula. Dalam seminggu terjual 3.200 kg. Berapa sisa persediaan gula?",
+      "options": [
+        "5.200 kg",
+        "5.400 kg",
+        "5.300 kg",
+        "5.500 kg"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Bapak memiliki uang Rp7.600. Digunakan untuk membayar parkir Rp2.400. Berapa sisa uang Bapak?",
+      "options": [
+        "Rp5.200",
+        "Rp5.100",
+        "Rp5.300",
+        "Rp5.400"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Gudang menyimpan 9.000 sak semen. Telah dikirim ke proyek sebanyak 4.500 sak. Berapa sisa semen di gudang?",
+      "options": [
+        "4.400 sak",
+        "4.600 sak",
+        "4.300 sak",
+        "4.500 sak"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Penduduk sebuah kota berjumlah 6.500 jiwa. Jika 1.250 jiwa adalah anak-anak, berapa jumlah orang dewasa?",
+      "options": [
+        "5.150 jiwa",
+        "5.250 jiwa",
+        "5.350 jiwa",
+        "5.050 jiwa"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Jarak dua kota adalah 5.800 meter. Sebuah mobil sudah menempuh 2.700 meter. Berapa meter lagi sisa jaraknya?",
+      "options": [
+        "3.000 meter",
+        "3.200 meter",
+        "2.900 meter",
+        "3.100 meter"
+      ],
+      "correct": 3,
+      "timer": 60
+    }
   ],
   "49": [
-    { "question": "2/3 - 1/6", "options": ["1/6", "1/2", "1/3", "5/6"], "correct": 1, "timer": 30 },
-    { "question": "1/4 + 1/8", "options": ["3/8", "1/4", "5/8", "1/2"], "correct": 0, "timer": 30 },
-    { "question": "3/5 + 1/10", "options": ["7/10", "2/5", "4/5", "3/10"], "correct": 0, "timer": 30 },
-    { "question": "7/8 - 1/4", "options": ["1/2", "3/4", "5/8", "3/8"], "correct": 2, "timer": 30 },
-    { "question": "1/2 + 1/3", "options": ["2/3", "5/6", "1/6", "3/4"], "correct": 1, "timer": 30 }
+    {
+      "question": "Peternak mengumpulkan telur 1.200 butir, 1.500 butir, dan 2.000 butir dalam tiga hari. Berapa total telur?",
+      "options": [
+        "4.600 butir",
+        "4.700 butir",
+        "4.800 butir",
+        "4.500 butir"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Siswa menyumbangkan buku sebanyak 2.500 buku, 1.300 buku, dan 1.100 buku. Berapa jumlah total buku?",
+      "options": [
+        "4.900 buku",
+        "4.800 buku",
+        "5.000 buku",
+        "4.700 buku"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Panen mangga kebun A 3.000 kg, kebun B 4.000 kg, kebun C 1.500 kg. Berapa total panen mangga?",
+      "options": [
+        "8.400 kg",
+        "8.600 kg",
+        "8.500 kg",
+        "8.300 kg"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Pengunjung pameran hari Jumat 1.750 orang, Sabtu 2.250 orang, Minggu 1.000 orang. Berapa total pengunjung?",
+      "options": [
+        "4.900 orang",
+        "5.100 orang",
+        "4.800 orang",
+        "5.000 orang"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Tangkapan ikan nelayan 2.100 kg, 3.200 kg, dan 1.400 kg. Berapa total tangkapan ikan?",
+      "options": [
+        "6.600 kg",
+        "6.800 kg",
+        "6.500 kg",
+        "6.700 kg"
+      ],
+      "correct": 3,
+      "timer": 60
+    }
   ],
   "51": [
-    { "question": "1/2 + 1/8", "options": ["3/8", "5/8", "3/4", "7/8"], "correct": 1, "timer": 30 },
-    { "question": "2/3 - 1/4", "options": ["5/12", "1/4", "7/12", "1/2"], "correct": 0, "timer": 30 },
-    { "question": "3/10 + 1/5", "options": ["1/2", "2/5", "3/5", "1/10"], "correct": 0, "timer": 30 },
-    { "question": "5/6 - 1/2", "options": ["1/6", "1/3", "1/2", "2/3"], "correct": 1, "timer": 30 },
-    { "question": "1/4 + 1/3", "options": ["7/12", "1/2", "5/12", "2/3"], "correct": 0, "timer": 30 }
+    {
+      "question": "Kapasitas gudang 9.500 dus. Diambil 3.000 dus dan 2.000 dus. Berapa sisa kapasitas dus yang tersimpan?",
+      "options": [
+        "4.400 dus",
+        "4.600 dus",
+        "4.500 dus",
+        "4.300 dus"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Toko beras punya 8.000 kg. Terjual 2.500 kg ke pasar dan 1.500 kg ke swalayan. Berapa sisa beras?",
+      "options": [
+        "4.000 kg",
+        "3.800 kg",
+        "4.200 kg",
+        "3.900 kg"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Perjalanan jauh 7.500 meter. Berhenti pertama 4.000 meter, berhenti kedua 1.000 meter kemudian. Sisa jaraknya?",
+      "options": [
+        "2.600 meter",
+        "2.400 meter",
+        "2.500 meter",
+        "2.300 meter"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Yayasan mendapat donasi Rp6.800. Diberikan panti A Rp2.200 dan panti B Rp1.100. Sisa donasi?",
+      "options": [
+        "Rp3.400",
+        "Rp3.600",
+        "Rp3.300",
+        "Rp3.500"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Sebongkah es 5.000 gram. Mencair 1.250 gram pagi hari dan 1.250 gram siang hari. Sisa es?",
+      "options": [
+        "2.400 gram",
+        "2.600 gram",
+        "2.500 gram",
+        "2.700 gram"
+      ],
+      "correct": 2,
+      "timer": 60
+    }
   ],
   "54": [
-    { "question": "3/4 - 1/6", "options": ["7/12", "1/2", "5/12", "2/3"], "correct": 0, "timer": 30 },
-    { "question": "1/2 + 1/10", "options": ["2/5", "3/5", "1/2", "7/10"], "correct": 1, "timer": 30 },
-    { "question": "2/3 - 1/2", "options": ["1/3", "1/6", "1/2", "5/6"], "correct": 1, "timer": 30 },
-    { "question": "3/8 + 1/4", "options": ["1/2", "5/8", "3/4", "7/8"], "correct": 1, "timer": 30 },
-    { "question": "4/5 - 1/10", "options": ["7/10", "3/5", "9/10", "1/2"], "correct": 0, "timer": 30 }
+    {
+      "question": "Persediaan buku 4.000 eksemplar. Datang tambahan 1.500 eksemplar. Terjual 2.000 eksemplar. Sisa buku?",
+      "options": [
+        "3.400 eksemplar",
+        "3.500 eksemplar",
+        "3.600 eksemplar",
+        "3.300 eksemplar"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Di gudang 3.500 kg tepung, pabrik produksi 2.500 kg. Lalu dikirim 1.000 kg. Sisa tepung?",
+      "options": [
+        "5.000 kg",
+        "4.800 kg",
+        "5.200 kg",
+        "4.900 kg"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Penonton stadion mula-mula 5.500 orang. Masuk 1.200 orang. Pulang 3.000 orang. Sisa penonton?",
+      "options": [
+        "3.600 orang",
+        "3.800 orang",
+        "3.500 orang",
+        "3.700 orang"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Poin Budi 2.800. Menang kuis dapat 3.200 poin. Ditukar hadiah 1.500 poin. Sisa poin Budi?",
+      "options": [
+        "4.400 poin",
+        "4.600 poin",
+        "4.500 poin",
+        "4.300 poin"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Peternakan ayam 6.000 ekor. Menetas 2.000 ekor. Dijual 4.500 ekor. Sisa ayam?",
+      "options": [
+        "3.400 ekor",
+        "3.600 ekor",
+        "3.500 ekor",
+        "3.300 ekor"
+      ],
+      "correct": 2,
+      "timer": 60
+    }
   ],
   "62": [
-    { "question": "1/3 + 1/2", "options": ["5/6", "2/3", "1/6", "3/4"], "correct": 0, "timer": 30 },
-    { "question": "5/6 - 1/4", "options": ["5/12", "7/12", "1/2", "2/3"], "correct": 1, "timer": 30 },
-    { "question": "1/4 + 3/8", "options": ["5/8", "3/8", "1/2", "7/8"], "correct": 0, "timer": 30 },
-    { "question": "3/5 - 1/10", "options": ["1/2", "2/5", "7/10", "3/10"], "correct": 0, "timer": 30 },
-    { "question": "1/6 + 1/3", "options": ["1/3", "1/2", "2/3", "1/6"], "correct": 1, "timer": 30 }
+    {
+      "question": "Banyak telur 8.000 butir. Rusak 3.500 butir. Mengumpulkan lagi 1.500 butir. Total telur sekarang?",
+      "options": [
+        "5.900 butir",
+        "6.100 butir",
+        "6.000 butir",
+        "5.800 butir"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Mobil tangki 7.500 liter bensin. Diturunkan 2.500 liter. Lalu diisi lagi 1.000 liter. Isi bensin sekarang?",
+      "options": [
+        "5.800 liter",
+        "6.200 liter",
+        "5.900 liter",
+        "6.000 liter"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Gudang kapas 9.000 kg. Dipintal 4.000 kg. Datang kiriman baru 2.500 kg. Total kapas sekarang?",
+      "options": [
+        "7.400 kg",
+        "7.500 kg",
+        "7.600 kg",
+        "7.300 kg"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Balok kayu 6.500 buah. Digunakan 1.500 buah. Membeli lagi 3.000 buah. Total balok kayu?",
+      "options": [
+        "7.900 buah",
+        "8.100 buah",
+        "8.000 buah",
+        "7.800 buah"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Penduduk kecamatan 5.000 jiwa. Pindah 2.200 jiwa dan pendatang 1.200 jiwa. Jumlah penduduk sekarang?",
+      "options": [
+        "4.000 jiwa",
+        "4.100 jiwa",
+        "3.900 jiwa",
+        "4.200 jiwa"
+      ],
+      "correct": 0,
+      "timer": 60
+    }
   ],
   "63": [
-    { "question": "2/5 + 3/10", "options": ["7/10", "1/2", "3/5", "9/10"], "correct": 0, "timer": 30 },
-    { "question": "3/4 - 1/3", "options": ["5/12", "1/4", "7/12", "1/3"], "correct": 0, "timer": 30 },
-    { "question": "1/2 + 1/5", "options": ["3/10", "7/10", "3/5", "9/10"], "correct": 1, "timer": 30 },
-    { "question": "5/8 - 1/4", "options": ["1/4", "3/8", "1/2", "5/8"], "correct": 1, "timer": 30 },
-    { "question": "1/3 + 1/6", "options": ["1/2", "1/3", "2/3", "5/6"], "correct": 0, "timer": 30 }
+    {
+      "question": "Sebuah angka jika ditambah 2.500 hasilnya adalah 5.000. Berapakah angka tersebut?",
+      "options": [
+        "2.600",
+        "2.400",
+        "2.500",
+        "2.300"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Pak Ali memanen 7.200 buah mangga. Sebagian dijual sehingga tersisa 3.000 buah. Berapa yang dijual?",
+      "options": [
+        "4.200 buah",
+        "4.100 buah",
+        "4.300 buah",
+        "4.000 buah"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Ibu membagikan 1.500 potong kue. Sekarang kue ibu tersisa 4.000 potong. Berapa kue ibu mula-mula?",
+      "options": [
+        "5.400 potong",
+        "5.500 potong",
+        "5.600 potong",
+        "5.300 potong"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Koperasi memiliki 3.500 buku. Setelah menerima sumbangan, bukunya menjadi 8.000. Berapa sumbangannya?",
+      "options": [
+        "4.400 buku",
+        "4.600 buku",
+        "4.500 buku",
+        "4.300 buku"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Target langkah harian adalah 9.500 langkah. Rina sudah melangkah dan kurang 6.000 langkah lagi. Berapa langkah Rina saat ini?",
+      "options": [
+        "3.400 langkah",
+        "3.600 langkah",
+        "3.500 langkah",
+        "3.300 langkah"
+      ],
+      "correct": 2,
+      "timer": 60
+    }
   ],
   "64": [
-    { "question": "7/10 - 1/5", "options": ["1/2", "3/5", "2/5", "3/10"], "correct": 0, "timer": 30 },
-    { "question": "1/4 + 1/6", "options": ["5/12", "7/12", "1/3", "1/2"], "correct": 0, "timer": 30 },
-    { "question": "3/4 - 1/3", "options": ["1/3", "5/12", "1/4", "7/12"], "correct": 1, "timer": 30 },
-    { "question": "1/2 + 1/8", "options": ["3/8", "5/8", "3/4", "1/4"], "correct": 1, "timer": 30 },
-    { "question": "2/3 - 1/6", "options": ["1/3", "1/6", "1/2", "2/3"], "correct": 2, "timer": 30 }
+    {
+      "question": "Petani padi memanen 15.000 kg pada hari pertama dan 22.000 kg pada hari kedua. Berapa total panen?",
+      "options": [
+        "38.000 kg",
+        "37.000 kg",
+        "36.000 kg",
+        "39.000 kg"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Sebuah pabrik memproduksi 34.000 sepatu dan 12.500 sandal. Berapa total alas kaki yang diproduksi?",
+      "options": [
+        "46.500 pasang",
+        "47.500 pasang",
+        "45.500 pasang",
+        "48.500 pasang"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Perpustakaan memiliki 50.000 buku pelajaran dan 35.000 buku cerita. Berapa jumlah seluruh buku?",
+      "options": [
+        "84.000 buku",
+        "86.000 buku",
+        "85.000 buku",
+        "83.000 buku"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Toko elektronik menjual 27.500 televisi dan 11.500 kulkas. Berapa total barang yang terjual?",
+      "options": [
+        "38.000 unit",
+        "40.000 unit",
+        "39.500 unit",
+        "39.000 unit"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Pembangunan jalan tahap satu sepanjang 42.000 meter dan tahap dua 23.000 meter. Berapa panjang jalan seluruhnya?",
+      "options": [
+        "64.000 meter",
+        "66.000 meter",
+        "65.000 meter",
+        "63.000 meter"
+      ],
+      "correct": 2,
+      "timer": 60
+    }
   ],
   "71": [
-    { "question": "1/2 × 3/4", "options": ["3/8", "3/4", "1/4", "1/2"], "correct": 0, "timer": 60 },
-    { "question": "2/3 × 1/4", "options": ["1/3", "1/6", "2/3", "1/4"], "correct": 1, "timer": 60 },
-    { "question": "3/5 × 2/3", "options": ["1/5", "2/5", "3/5", "4/5"], "correct": 1, "timer": 60 },
-    { "question": "1/4 × 2/5", "options": ["1/10", "1/5", "2/5", "3/10"], "correct": 0, "timer": 60 },
-    { "question": "3/4 × 2/3", "options": ["1/4", "3/4", "1/2", "2/3"], "correct": 2, "timer": 60 }
+    {
+      "question": "Sebuah toko memiliki persediaan 85.000 kg gula. Dalam seminggu terjual 32.000 kg. Berapa sisa persediaan gula?",
+      "options": [
+        "52.000 kg",
+        "54.000 kg",
+        "53.000 kg",
+        "55.000 kg"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Bapak memiliki tabungan Rp76.000. Digunakan untuk membeli alat Rp24.000. Berapa sisa uang Bapak?",
+      "options": [
+        "Rp52.000",
+        "Rp51.000",
+        "Rp53.000",
+        "Rp54.000"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Gudang menyimpan 90.000 sak semen. Telah dikirim ke proyek sebanyak 45.000 sak. Berapa sisa semen di gudang?",
+      "options": [
+        "44.000 sak",
+        "46.000 sak",
+        "43.000 sak",
+        "45.000 sak"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Penduduk sebuah kota berjumlah 65.000 jiwa. Jika 12.500 jiwa adalah anak-anak, berapa jumlah orang dewasa?",
+      "options": [
+        "51.500 jiwa",
+        "52.500 jiwa",
+        "53.500 jiwa",
+        "50.500 jiwa"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Jarak dua kota adalah 58.000 meter. Sebuah mobil sudah menempuh 27.000 meter. Berapa meter lagi sisa jaraknya?",
+      "options": [
+        "30.000 meter",
+        "32.000 meter",
+        "29.000 meter",
+        "31.000 meter"
+      ],
+      "correct": 3,
+      "timer": 60
+    }
   ],
   "80": [
-    { "question": "1/3 × 3/4", "options": ["1/3", "1/4", "3/4", "1/2"], "correct": 1, "timer": 60 },
-    { "question": "2/5 × 1/2", "options": ["1/5", "2/5", "1/2", "1/10"], "correct": 0, "timer": 60 },
-    { "question": "3/5 × 1/3", "options": ["3/5", "1/5", "1/3", "2/5"], "correct": 1, "timer": 60 },
-    { "question": "4/5 × 1/2", "options": ["1/5", "4/5", "2/5", "1/2"], "correct": 2, "timer": 60 },
-    { "question": "1/2 × 2/5", "options": ["2/5", "1/10", "1/5", "1/2"], "correct": 2, "timer": 60 }
+    {
+      "question": "Sumbangan terkumpul 12.000 baju, 15.000 celana, dan 20.000 selimut. Berapa total barang sumbangan?",
+      "options": [
+        "46.000 barang",
+        "47.000 barang",
+        "48.000 barang",
+        "45.000 barang"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Pabrik garmen memproduksi 25.000 kemeja, 13.000 kaos, dan 11.000 jaket. Berapa total produksi pakaian?",
+      "options": [
+        "49.000 potong",
+        "48.000 potong",
+        "50.000 potong",
+        "47.000 potong"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Panen sawit bulan ini 30.000 kg, 40.000 kg, dan 15.000 kg dari tiga lahan. Total panen?",
+      "options": [
+        "84.000 kg",
+        "86.000 kg",
+        "85.000 kg",
+        "83.000 kg"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Penonton konser hari 1 ada 17.500, hari 2 ada 22.500, dan hari 3 ada 10.000 orang. Total penonton?",
+      "options": [
+        "49.000 orang",
+        "51.000 orang",
+        "48.000 orang",
+        "50.000 orang"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Penjualan mobil merk A 21.000 unit, merk B 32.000 unit, merk C 14.000 unit. Total mobil terjual?",
+      "options": [
+        "66.000 unit",
+        "68.000 unit",
+        "65.000 unit",
+        "67.000 unit"
+      ],
+      "correct": 3,
+      "timer": 60
+    }
   ],
   "87": [
-    { "question": "2/3 × 3/5", "options": ["2/5", "1/5", "3/5", "2/3"], "correct": 0, "timer": 60 },
-    { "question": "1/4 × 2/3", "options": ["1/4", "1/6", "2/3", "1/3"], "correct": 1, "timer": 60 },
-    { "question": "3/4 × 1/3", "options": ["3/4", "1/3", "1/2", "1/4"], "correct": 3, "timer": 60 },
-    { "question": "1/2 × 4/5", "options": ["2/5", "1/5", "4/5", "1/2"], "correct": 0, "timer": 60 },
-    { "question": "2/5 × 3/4", "options": ["2/5", "3/10", "3/4", "1/2"], "correct": 1, "timer": 60 }
+    {
+      "question": "Stok gudang 95.000 barang. Dikirim ke Sumatera 30.000 barang dan Kalimantan 20.000 barang. Sisa stok?",
+      "options": [
+        "44.000 barang",
+        "46.000 barang",
+        "45.000 barang",
+        "43.000 barang"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Dana desa Rp80.000. Untuk aspal Rp25.000 dan balai warga Rp15.000. Sisa dana?",
+      "options": [
+        "Rp40.000",
+        "Rp38.000",
+        "Rp42.000",
+        "Rp39.000"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Kapasitas muatan kapal 75.000 kg. Masuk peti A 40.000 kg, peti B 10.000 kg. Sisa kapasitas?",
+      "options": [
+        "26.000 kg",
+        "24.000 kg",
+        "25.000 kg",
+        "23.000 kg"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Jatah tiket 68.000 lembar. Terjual VIP 22.000 lembar dan Reguler 11.000 lembar. Sisa tiket?",
+      "options": [
+        "34.000 lembar",
+        "36.000 lembar",
+        "33.000 lembar",
+        "35.000 lembar"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Batu bara 50.000 ton. Dibakar di PLTU 12.500 ton dan diekspor 12.500 ton. Sisa batu bara?",
+      "options": [
+        "24.000 ton",
+        "26.000 ton",
+        "25.000 ton",
+        "27.000 ton"
+      ],
+      "correct": 2,
+      "timer": 60
+    }
   ],
   "93": [
-    { "question": "1/3 × 2/5", "options": ["1/5", "2/15", "2/5", "1/3"], "correct": 1, "timer": 60 },
-    { "question": "3/4 × 2/5", "options": ["3/10", "1/4", "3/5", "2/5"], "correct": 0, "timer": 60 },
-    { "question": "2/3 × 1/2", "options": ["2/3", "1/6", "1/2", "1/3"], "correct": 3, "timer": 60 },
-    { "question": "4/5 × 1/4", "options": ["4/5", "1/5", "1/4", "2/5"], "correct": 1, "timer": 60 },
-    { "question": "1/3 × 3/5", "options": ["1/3", "3/5", "1/5", "2/5"], "correct": 2, "timer": 60 }
+    {
+      "question": "Anggaran awal Rp40.000. Dapat suntikan Rp15.000. Dipakai operasional Rp20.000. Sisa anggaran?",
+      "options": [
+        "Rp34.000",
+        "Rp35.000",
+        "Rp36.000",
+        "Rp33.000"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Gandum di pelabuhan 35.000 ton. Kapal merapat bawa 25.000 ton. Lalu 10.000 ton dikirim ke pabrik. Sisa gandum?",
+      "options": [
+        "50.000 ton",
+        "48.000 ton",
+        "52.000 ton",
+        "49.000 ton"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Peserta ujian 55.000 orang. Mendaftar susulan 12.000 orang. Yang gugur seleksi 30.000 orang. Sisa peserta?",
+      "options": [
+        "36.000 orang",
+        "38.000 orang",
+        "35.000 orang",
+        "37.000 orang"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Air di waduk 28.000 meter kubik. Hujan menambah 32.000 meter kubik. Dialirkan ke sawah 15.000 meter kubik. Sisa air?",
+      "options": [
+        "44.000 m3",
+        "46.000 m3",
+        "45.000 m3",
+        "43.000 m3"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Pohon di hutan 60.000 batang. Ditanam bibit baru 20.000 batang. Ditebang 45.000 batang. Sisa pohon?",
+      "options": [
+        "34.000 batang",
+        "36.000 batang",
+        "35.000 batang",
+        "33.000 batang"
+      ],
+      "correct": 2,
+      "timer": 60
+    }
   ],
   "95": [
-    { "question": "3/5 × 1/4", "options": ["3/20", "3/5", "1/4", "1/5"], "correct": 0, "timer": 60 },
-    { "question": "1/2 × 2/3", "options": ["1/2", "2/3", "1/3", "1/6"], "correct": 2, "timer": 60 },
-    { "question": "2/5 × 1/4", "options": ["1/5", "1/10", "2/5", "1/4"], "correct": 1, "timer": 60 },
-    { "question": "3/4 × 1/5", "options": ["3/4", "3/20", "1/5", "4/5"], "correct": 1, "timer": 60 },
-    { "question": "1/3 × 3/4", "options": ["1/3", "3/4", "1/4", "1/2"], "correct": 2, "timer": 60 }
+    {
+      "question": "Buku cetak 80.000 eksemplar. Terjual 35.000. Dicetak lagi 15.000 eksemplar. Total buku sekarang?",
+      "options": [
+        "59.000 eksemplar",
+        "61.000 eksemplar",
+        "60.000 eksemplar",
+        "58.000 eksemplar"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Kapasitas server 75.000 GB. Dipakai user 25.000 GB. Di-upgrade tambah 10.000 GB. Kapasitas kosong sekarang?",
+      "options": [
+        "58.000 GB",
+        "62.000 GB",
+        "59.000 GB",
+        "60.000 GB"
+      ],
+      "correct": 3,
+      "timer": 60
+    },
+    {
+      "question": "Bahan bakar pesawat 90.000 liter. Dihabiskan terbang 40.000 liter. Isi ulang 25.000 liter. Isi tangki sekarang?",
+      "options": [
+        "74.000 liter",
+        "75.000 liter",
+        "76.000 liter",
+        "73.000 liter"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Pelanggan internet 65.000 orang. Berhenti berlangganan 15.000 orang. Masuk pelanggan baru 30.000 orang. Total pelanggan?",
+      "options": [
+        "79.000 orang",
+        "81.000 orang",
+        "80.000 orang",
+        "78.000 orang"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Modal usaha Rp50.000. Rugi bulan lalu Rp22.000. Untung bulan ini Rp12.000. Modal sekarang?",
+      "options": [
+        "Rp40.000",
+        "Rp41.000",
+        "Rp39.000",
+        "Rp42.000"
+      ],
+      "correct": 0,
+      "timer": 60
+    }
   ],
   "98": [
-    { "question": "2/3 × 3/4", "options": ["1/2", "3/4", "2/3", "1/4"], "correct": 0, "timer": 60 },
-    { "question": "1/4 × 4/5", "options": ["1/4", "1/5", "4/5", "2/5"], "correct": 1, "timer": 60 },
-    { "question": "3/5 × 2/3", "options": ["3/5", "2/3", "1/5", "2/5"], "correct": 3, "timer": 60 },
-    { "question": "1/2 × 1/4", "options": ["1/2", "1/8", "1/4", "3/8"], "correct": 1, "timer": 60 },
-    { "question": "2/5 × 3/4", "options": ["3/10", "2/5", "3/4", "1/2"], "correct": 0, "timer": 60 }
+    {
+      "question": "Sebuah kota memiliki penduduk 50.000 jiwa. Jika ditambah pendatang sejumlah X lalu pindah 32.500 jiwa, penduduk menjadi 40.000 jiwa. Berapakah X?",
+      "options": [
+        "23.500 jiwa",
+        "21.500 jiwa",
+        "22.500 jiwa",
+        "20.500 jiwa"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Stok awal pabrik 65.000 unit. Dijual sejumlah X lalu diproduksi lagi 15.000 unit. Kini stok 45.000 unit. Berapa unit yang dijual (X)?",
+      "options": [
+        "35.000 unit",
+        "34.000 unit",
+        "36.000 unit",
+        "33.000 unit"
+      ],
+      "correct": 0,
+      "timer": 60
+    },
+    {
+      "question": "Dari dana Rp85.000, dipakai belanja Rp12.000 dan donasi sejumlah X. Tersisa Rp40.000. Berapakah X?",
+      "options": [
+        "Rp34.000",
+        "Rp33.000",
+        "Rp32.000",
+        "Rp35.000"
+      ],
+      "correct": 1,
+      "timer": 60
+    },
+    {
+      "question": "Kapasitas botol X ml. Ditambah 25.000 ml lalu dituang 15.000 ml, isinya kini 60.000 ml. Berapa kapasitas X?",
+      "options": [
+        "48.000 ml",
+        "49.000 ml",
+        "50.000 ml",
+        "51.000 ml"
+      ],
+      "correct": 2,
+      "timer": 60
+    },
+    {
+      "question": "Kargo seberat 98.000 kg dikurangi 45.000 kg dan 25.000 kg. Sisa berat kargo tersebut adalah X. Berapakah X?",
+      "options": [
+        "26.000 kg",
+        "29.000 kg",
+        "28.000 kg",
+        "27.000 kg"
+      ],
+      "correct": 2,
+      "timer": 60
+    }
   ]
 }
